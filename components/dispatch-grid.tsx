@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { Anchor } from "lucide-react";
 import { dispatchStatuses, type DispatchStatus, type ProcurementJob, type ProductionStage, type SupplierCapacityOverride } from "@/lib/database.types";
 import { stageStatusOf } from "@/lib/jobs";
 import { jobLabel } from "@/lib/dashboard";
@@ -10,7 +11,7 @@ const MONTHS = 3;
 const WEEK_MS = 7 * 86_400_000;
 
 // date = planned dispatch date (goods leave the supplier).
-type Row = { id: string; po: string; detail: string; containers: number; date: string; status: DispatchStatus; stage: ProductionStage };
+type Row = { id: string; po: string; detail: string; containers: number; date: string; port: string | null; status: DispatchStatus; stage: ProductionStage };
 
 function poOf(job: ProcurementJob) {
   const po = job.supplier_po_number?.trim();
@@ -49,7 +50,7 @@ export function DispatchGrid({ stages, overrides, supplierId, loading, onEdit }:
     .map(s => ({
       id: s.id, po: poOf(s.procurement_jobs),
       detail: detailOf(s.procurement_jobs, poOf(s.procurement_jobs), `${s.stage_reference.replace(s.procurement_jobs.client_name, "").trim() || s.stage_reference} · ${stageStatusOf(s)}`),
-      containers: s.container_quantity, date: s.goods_ready_date, status: stageStatusOf(s), stage: s,
+      containers: s.container_quantity, date: s.goods_ready_date, port: s.destination?.trim() || null, status: stageStatusOf(s), stage: s,
     }))
     .sort((a, b) => a.date.localeCompare(b.date)), [stages, rangeStart, rangeEnd]);
 
@@ -81,7 +82,7 @@ export function DispatchGrid({ stages, overrides, supplierId, loading, onEdit }:
         {loading ? <tr><td colSpan={weeks.length + 2} className="empty">Loading dispatch plan…</td></tr> : rows.length === 0 ? <tr><td colSpan={weeks.length + 2} className="empty"><strong>Nothing dispatching in the next {MONTHS} months</strong><span>Add a stage with a planned dispatch date to see it here.</span></td></tr> : rows.map(row => {
           const rowWeek = weekOf(row.date);
           return <tr key={row.id} className={row.status === "Tentative" ? "pending-row" : ""}>
-            <td className="dispatch-po"><strong>{row.po}</strong><small>{row.detail}</small></td>
+            <td className="dispatch-po"><strong>{row.po}</strong><small>{row.detail}</small><small className={`dispatch-port${row.port ? "" : " missing"}`}><Anchor size={10} aria-hidden="true" /> Port of discharge: {row.port ?? "to be confirmed"}</small></td>
             {weeks.map(w => {
               const chipClass = `dispatch-chip status-${row.status.toLowerCase()}${row.status === "Tentative" ? " pending tentative" : ""}`;
               const title = `${row.status} · planned dispatch ${row.date}`;

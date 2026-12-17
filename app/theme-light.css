@@ -325,6 +325,8 @@
 :root[data-theme="light"] .dispatch-grid thead .dispatch-po{background:#edf3f8}
 :root[data-theme="light"] .dispatch-grid td.dispatch-po strong{color:#080b0e}
 :root[data-theme="light"] .dispatch-grid td.dispatch-po small{color:#64737e}
+:root[data-theme="light"] .dispatch-grid td.dispatch-po small.dispatch-port{color:#0a4775}
+:root[data-theme="light"] .dispatch-grid td.dispatch-po small.dispatch-port.missing{color:#93630c}
 :root[data-theme="light"] .dispatch-month{border-left:1px solid #b6c8d4}
 :root[data-theme="light"] .dispatch-month-head strong{color:#080b0e}
 :root[data-theme="light"] .dispatch-cap{color:#1a9450}
