@@ -175,6 +175,9 @@ nav { padding:47px 9px 0; display:grid; gap:3px; } nav a,.settings-link { positi
 .dispatch-grid thead .dispatch-po{background:#0e1b25}
 .dispatch-grid td.dispatch-po strong{display:block;font-size:12px;color:#f1f4f7}
 .dispatch-grid td.dispatch-po small{display:block;font-size:10px;color:#81909b;margin-top:2px;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.dispatch-grid td.dispatch-po small.dispatch-port{color:#80c8ff;white-space:nowrap}
+.dispatch-grid td.dispatch-po small.dispatch-port.missing{color:#ffc660}
+.dispatch-port svg{vertical-align:-1px}
 .dispatch-month{border-left:1px solid #2b3d49;padding:10px 10px 8px!important}
 .dispatch-month-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .dispatch-month-head strong{font-size:13px;color:#f1f4f7}
